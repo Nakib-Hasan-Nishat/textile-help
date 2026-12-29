@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textile Help</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1e3a5f;
+            --navy-2: #2a4f7f;
+            --navy-hover: #163050;
+            --navy-text: #1e3a5f;
+            --teal: #0f766e;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --line-strong: #d1d5db;
+            --surface: #ffffff;
+            --surface-alt: #f9fafb;
+            --tint: #eef3f9;
+            --bg: #f3f5f9;
+            --success: #15803d;
+            --success-bg: #ecf7f1;
+            --danger: #b42318;
+            --danger-bg: #fdf3f2;
+            --radius: 14px;
+            --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+            --shadow: 0 12px 32px -14px rgba(16, 24, 40, 0.18);
+            --transition: all 0.2s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(180deg, #e9eef6 0%, #f3f5f9 45%, #f3f5f9 100%);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container, .process-container {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 18px 40px -18px rgba(30,58,95,.28);
+            padding: 28px;
+        }
+
+        .container { max-width: 560px; }
+        .process-container { max-width: 880px; display: none; }
+
+        .app-header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 6px 0 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .app-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #1e3a5f, #0f766e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title-row .app-title { margin-bottom: 0; }
+
+        .app-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-top: 6px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+
+        .input-grid, .process-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+        .input-box:hover, .result-box:hover, .total-box:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -12px rgba(30,58,95,.35);
+        }
+
+        .input-box:focus-within {
+            border-color: #9fb6d1;
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.08);
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 9px;
+            background: var(--surface);
+            font-size: 16px;
+            color: var(--ink);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--navy-2);
+            box-shadow: 0 0 0 3px rgba(42, 79, 127, 0.15);
+        }
+
+        .result-section, .total-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .result-box, .total-box {
+            background: linear-gradient(180deg, var(--surface-alt), var(--tint));
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .result-label, .total-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--navy-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .total-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--teal);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .total-value::before { content: "৳ "; }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--navy);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: .02em;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 6px rgba(30, 58, 95, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .calculate-btn:hover { background: var(--navy-hover); transform: translateY(-1px); }
+        .calculate-btn:active { transform: translateY(0); }
+
+        .additional-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .additional-btn {
+            padding: 12px 10px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--navy-text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .additional-btn:hover {
+            border-color: #9fb6d1;
+            background: var(--surface-alt);
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--navy-text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 18px;
+        }
+
+        .back-btn:hover { background: var(--surface-alt); border-color: #9fb6d1; }
+
+        .chemical-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .chemical-header {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .chemical-row, .chemical-head { display: contents; }
+
+        .chemical-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+        }
+
+        .chemical-input {
+            width: 100%;
+            padding: 9px 8px;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            background: var(--surface);
+            font-size: 14px;
+            color: var(--ink);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            transition: var(--transition);
+        }
+
+        .chemical-input:focus {
+            outline: none;
+            border-color: var(--navy-2);
+            box-shadow: 0 0 0 3px rgba(42, 79, 127, 0.15);
+        }
+
+        .chemical-result, .chemical-consumption {
+            width: 100%;
+            padding: 9px 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chemical-result { background: var(--tint); color: var(--navy-text); }
+        .chemical-consumption { background: var(--success-bg); color: var(--success); }
+
+        .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .action-buttons .calculate-btn { margin-bottom: 0; }
+
+        .reset-btn {
+            padding: 14px;
+            border: 1px solid #f3cbc7;
+            border-radius: 11px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover { background: #fbe4e1; transform: translateY(-1px); }
+
+        .credit {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .credit a { color: var(--navy-text); font-weight: 600; text-decoration: none; }
+
+        .top-tools { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+        .tool-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--navy-text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .tool-btn:hover { background: var(--surface-alt); border-color: var(--line-strong); }
+        .tool-btn.primary {
+            background: linear-gradient(135deg, #1e3a5f, #2a4f7f);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px -4px rgba(30,58,95,.55);
+        }
+        .tool-btn.primary:hover {
+            background: linear-gradient(135deg, #163050, #1e3a5f);
+            color: #fff;
+        }
+
+        .tools-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            background: var(--surface-alt); border: 1px solid var(--line);
+            border-radius: 14px; padding: 12px; margin-bottom: 18px;
+        }
+        .tools-label {
+            font-size: 12px; font-weight: 600; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.06em; width: 100%;
+        }
+        .tools-bar input, .tools-bar select {
+            flex: 1 1 120px; min-width: 0; padding: 8px 10px;
+            border: 1px solid var(--line-strong); border-radius: 8px;
+            background: var(--surface); color: var(--ink); font-size: 14px;
+        }
+        .tools-bar .tool-btn { flex: 0 0 auto; }
+
+        .panels { margin-top: 14px; }
+        .panel {
+            border: 1px solid var(--line); border-radius: 14px;
+            background: var(--surface); padding: 12px 14px; margin-bottom: 12px;
+        }
+        .panel summary { cursor: pointer; font-weight: 600; color: var(--navy-text); font-size: 15px; }
+        .panel-body { margin-top: 12px; }
+        .panel-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
+        .batch-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .batch-table th, .batch-table td {
+            padding: 8px 4px; border-bottom: 1px solid var(--line);
+            text-align: right; font-variant-numeric: tabular-nums;
+        }
+        .batch-table th:first-child, .batch-table td:first-child { text-align: left; }
+        .batch-table tfoot th { color: var(--teal); font-weight: 700; }
+
+        .price-grid { display: grid; grid-template-columns: 1fr 120px; gap: 8px 10px; align-items: center; }
+        .pl-label { font-size: 14px; color: var(--ink); }
+        .pl-input {
+            padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 8px;
+            background: var(--surface); color: var(--ink); font-size: 14px; text-align: center;
+        }
+
+        .hist-item {
+            display: flex; justify-content: space-between; gap: 10px; padding: 7px 0;
+            border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink);
+        }
+        .muted { color: var(--muted); font-size: 13px; }
+        .alt-val { font-size: 12px; color: var(--muted); margin-top: 4px; display: none; }
+
+        .toast {
+            position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+            background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 10px;
+            font-size: 14px; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+            transition: all 0.25s ease; z-index: 50; max-width: 90vw; text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .install-modal {
+            position: fixed; inset: 0; background: rgba(15,23,42,.55);
+            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+        }
+        .install-modal.open { display: flex; }
+        .install-card {
+            background: #fff; color: #1f2937; width: 100%; max-width: 420px;
+            border-radius: 20px; padding: 24px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4);
+        }
+        .install-card h3 { color: #1e3a5f; font-size: 20px; margin-bottom: 4px; }
+        .install-card p.lead { color: #6b7280; font-size: 14px; margin-bottom: 14px; }
+        .install-card ol { padding-left: 20px; font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+        .install-card .close {
+            width: 100%; padding: 12px; border: none; border-radius: 12px;
+            background: #1e3a5f; color: #fff; font-weight: 600; cursor: pointer; font-size: 15px;
+        }
+        .install-card .os {
+            font-size: 12px; font-weight: 700; color: #0f766e;
+            text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 4px;
+        }
+        .install-chip { padding: 6px 12px !important; font-size: 12px !important; }
+
+        body[data-theme="dark"] {
+            --surface: #161d2a; --surface-alt: #1c2535; --tint: #1f2b40; --bg: #0c1119;
+            --ink: #e5e7eb; --muted: #9aa4b2; --line: #2a3445; --line-strong: #3a4659;
+            --navy-text: #a9c7ea; --teal: #5eead4; --success: #86efac; --success-bg: #17302a;
+            --danger: #fca5a5; --danger-bg: #2a1718;
+            --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+            color-scheme: dark;
+            background: #0c1119;
+        }
+        body[data-theme="dark"] .install-card { background: #161d2a; color: #e5e7eb; }
+        body[data-theme="dark"] .install-card h3 { color: #a9c7ea; }
+
+        .rf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .rf {
+            display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+            font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .rf input {
+            padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px;
+            background: var(--surface); color: var(--ink); font-size: 15px;
+            text-transform: none; letter-spacing: 0; font-weight: 500;
+        }
+        .rp-output { margin-top: 18px; }
+        .rep {
+            background: #fff; color: #111827; border: 1px solid #d9dee7;
+            border-radius: 12px; padding: 22px; font-size: 13px;
+        }
+        .rep-head {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 3px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 12px;
+        }
+        .rep-head h2 { color: #1e3a5f; font-size: 22px; margin-bottom: 2px; }
+        .rep-head p, .rep-date { color: #555; font-size: 12px; }
+        .rep h3 {
+            color: #1e3a5f; font-size: 14px; margin: 16px 0 4px;
+            border-bottom: 1px solid #1e3a5f; padding-bottom: 3px;
+        }
+        .rep-meta { font-size: 12px; color: #555; margin-bottom: 6px; }
+        .rep-info { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0; }
+        .rep-info td { border: 1px solid #d9dee7; padding: 6px 8px; text-align: left; }
+        .rep-info td:nth-child(odd) { background: #f3f5f9; font-weight: 600; width: 20%; }
+        .rep-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 6px; }
+        .rep-table th, .rep-table td { border: 1px solid #d9dee7; padding: 5px 7px; text-align: right; }
+        .rep-table th { background: #eef3f9; color: #1e3a5f; }
+        .rep-table td:first-child, .rep-table th:first-child { text-align: left; }
+        .rep-table tfoot th { background: #f3f5f9; color: #111827; }
+        .rep-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+        .rep-kpi {
+            border: 1.5px solid #1e3a5f; border-radius: 10px;
+            padding: 12px; text-align: center; font-size: 13px; color: #1e3a5f;
+        }
+        .rep-kpi b { display: block; font-size: 22px; color: #0f766e; margin-top: 4px; }
+        .rep-sign { display: flex; justify-content: space-between; gap: 20px; margin-top: 40px; font-size: 12px; }
+        .rep-sign span { border-top: 1px solid #111; padding-top: 4px; flex: 1; text-align: center; }
+
+        .proc-select { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 4px; }
+        .proc-select .section-label { width: 100%; margin: 0 0 2px; }
+        .proc-select label {
+            display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+            border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+            color: var(--ink); font-size: 14px; cursor: pointer;
+        }
+        .proc-select input { width: 16px; height: 16px; accent-color: var(--navy); }
+
+        @media (max-width: 768px) {
+            .chemical-grid { grid-template-columns: 1fr; gap: 10px; }
+            .chemical-head { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+            .chemical-header { font-size: 10px; text-transform: none; letter-spacing: 0; line-height: 1.2; }
+            .chemical-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+            .chemical-label { font-size: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 16px 10px; }
+            .container, .process-container { padding: 20px 16px; border-radius: 14px; }
+            .app-title { font-size: 21px; }
+            .input-grid, .process-inputs { gap: 10px; }
+            .input-box { padding: 12px; }
+            .result-value, .total-value { font-size: 20px; }
+            .chemical-row { gap: 6px; }
+            .chemical-input, .chemical-result, .chemical-consumption { font-size: 13px; padding: 8px 4px; }
+            .action-buttons { gap: 10px; }
+            .rf-grid, .rep-sum { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .top-tools, .tools-bar, .back-btn, .action-buttons, .additional-buttons, .calculate-btn, .panels, .credit, .section-label, .toast, .install-chip { display: none !important; }
+            .container, .process-container { box-shadow: none; border: none; max-width: none; }
+            .rep { border: none; padding: 0; }
+        }
+        body.print-report .container, body.print-report .process-container { display: none !important; }
+        body.print-report .process-container.show-print { display: block !important; }
+        body.print-report .show-print .rp-hide-print { display: none !important; }
+        body.print-report .toast { display: none !important; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Textile">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container" id="main-container">
+        <div class="app-header">
+            <h1 class="app-title">Textile Help</h1>
+            <p class="app-subtitle">Fabric GSM & GLM Calculator</p>
+        </div>
+
+        <div class="input-grid">
+            <div class="input-box">
+                <div class="input-hint">Count1</div>
+                <input type="number" class="input-field" id="count1" placeholder="00" maxlength="2">
+                <div class="input-hint" style="margin-top: 10px;">EPI</div>
+                <input type="number" class="input-field" id="epi" placeholder="000" maxlength="3">
+            </div>
+
+            <div class="input-box">
+                <div class="input-hint">Count2</div>
+                <input type="number" class="input-field" id="count2" placeholder="00" maxlength="2">
+                <div class="input-hint" style="margin-top: 10px;">PPI</div>
+                <input type="number" class="input-field" id="ppi" placeholder="000" maxlength="3">
+            </div>
+
+            <div class="input-box">
+                <div class="input-hint">Spandex %</div>
+                <input type="number" class="input-field" id="spandex" placeholder="0" max="100" maxlength="2">
+            </div>
+
+            <div class="input-box">
+                <div class="input-hint">Width</div>
+                <input type="number" class="input-field" id="width" placeholder="0" maxlength="2">
+            </div>
+        </div>
+
+        <div class="result-section">
+            <div class="result-box">
+                <div class="result-label">GSM</div>
+                <div class="result-value" id="gsm-result">0.00</div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">GLM</div>
+                <div class="result-value" id="glm-result">0.00</div>
+            </div>
+        </div>
+
+        <button class="calculate-btn" id="calculate-btn">Calculate</button>
+
+        <div class="section-label">Processes</div>
+        <div class="additional-buttons">
+            <button class="additional-btn" id="singeing-btn">Singeing</button>
+            <button class="additional-btn" id="cold-bleach-btn">Cold Bleach</button>
+            <button class="additional-btn" id="scouring-btn">Scouring Bleach & Solomatic</button>
+            <button class="additional-btn" id="mercerize-btn">Mercerize</button>
+        </div>
+
+        <div class="credit">নাকিব হাসান<br><a href="tel:01947818762">01947818762</a></div>
+    </div>
+
+    <!-- Singeing Container -->
+    <div class="process-container" id="singeing-container">
+        <button class="back-btn" id="back-btn">← Back to Main</button>
+        <div class="app-header">
+            <h1 class="app-title">Singeing Process</h1>
+            <p class="app-subtitle">Chemical Cost Calculator</p>
+        </div>
+        <div class="process-inputs">
+            <div class="input-box">
+                <div class="input-hint">Quantity (Yds)</div>
+                <input type="number" class="input-field" id="quantity" placeholder="0">
+            </div>
+            <div class="input-box">
+                <div class="input-hint">Pickup %</div>
+                <input type="number" class="input-field" id="pickup" placeholder="0" max="100">
+            </div>
+        </div>
+        <div class="chemical-grid">
+            <div class="chemical-head">
+                <div class="chemical-header">Chemical</div>
+                <div class="chemical-header">GPL</div>
+                <div class="chemical-header">Consumption</div>
+                <div class="chemical-header">Chemical Rate</div>
+                <div class="chemical-header">Total Cost</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Enzyme</div>
+                <input type="number" class="chemical-input" id="enzyme-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="enzyme-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="enzyme-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="enzyme-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Wetting</div>
+                <input type="number" class="chemical-input" id="wetting-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="wetting-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="wetting-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="wetting-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Detergent</div>
+                <input type="number" class="chemical-input" id="detergent-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="detergent-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="detergent-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="detergent-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Sequestering</div>
+                <input type="number" class="chemical-input" id="sequestering-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="sequestering-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="sequestering-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="sequestering-total">0.00</div>
+            </div>
+        </div>
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-label">Total Cost</div>
+                <div class="total-value" id="total-cost">0.00</div>
+            </div>
+            <div class="total-box">
+                <div class="total-label">Average Cost</div>
+                <div class="total-value" id="average-cost">0.00</div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="calculate-btn" id="calculate-singeing-btn">Calculate Singeing</button>
+            <button class="reset-btn" id="reset-singeing-btn">Reset</button>
+        </div>
+    </div>
+
+    <!-- Scouring Bleach & Solomatic Container -->
+    <div class="process-container" id="scouring-container">
+        <button class="back-btn" id="back-scouring-btn">← Back to Main</button>
+        <div class="app-header">
+            <h1 class="app-title">Scouring Bleach & Solomatic Process</h1>
+            <p class="app-subtitle">Chemical Cost Calculator</p>
+        </div>
+        <div class="process-inputs">
+            <div class="input-box">
+                <div class="input-hint">Quantity (Yds)</div>
+                <input type="number" class="input-field" id="scouring-quantity" placeholder="0">
+            </div>
+            <div class="input-box">
+                <div class="input-hint">Pickup %</div>
+                <input type="number" class="input-field" id="scouring-pickup" placeholder="0" max="100">
+            </div>
+        </div>
+        <div class="chemical-grid">
+            <div class="chemical-head">
+                <div class="chemical-header">Chemical</div>
+                <div class="chemical-header">GPL</div>
+                <div class="chemical-header">Consumption</div>
+                <div class="chemical-header">Chemical Rate</div>
+                <div class="chemical-header">Total Cost</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Caustic (NaOH)</div>
+                <input type="number" class="chemical-input" id="caustic-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="caustic-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="caustic-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="caustic-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">H2O2</div>
+                <input type="number" class="chemical-input" id="h2o2-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="h2o2-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="h2o2-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="h2o2-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Wetting</div>
+                <input type="number" class="chemical-input" id="scouring-wetting-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="scouring-wetting-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="scouring-wetting-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="scouring-wetting-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Detergent</div>
+                <input type="number" class="chemical-input" id="scouring-detergent-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="scouring-detergent-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="scouring-detergent-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="scouring-detergent-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Stabiliser</div>
+                <input type="number" class="chemical-input" id="scouring-stabiliser-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="scouring-stabiliser-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="scouring-stabiliser-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="scouring-stabiliser-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Sequestering</div>
+                <input type="number" class="chemical-input" id="scouring-sequestering-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="scouring-sequestering-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="scouring-sequestering-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="scouring-sequestering-total">0.00</div>
+            </div>
+        </div>
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-label">Total Cost</div>
+                <div class="total-value" id="scouring-total-cost">0.00</div>
+            </div>
+            <div class="total-box">
+                <div class="total-label">Average Cost</div>
+                <div class="total-value" id="scouring-average-cost">0.00</div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="calculate-btn" id="calculate-scouring-btn">Calculate Scouring</button>
+            <button class="reset-btn" id="reset-scouring-btn">Reset</button>
+        </div>
+    </div>
+
+    <!-- Cold Bleach Container -->
+    <div class="process-container" id="cold-bleach-container">
+        <button class="back-btn" id="back-cold-bleach-btn">← Back to Main</button>
+        <div class="app-header">
+            <h1 class="app-title">Cold Bleach Process</h1>
+            <p class="app-subtitle">Chemical Cost Calculator</p>
+        </div>
+        <div class="process-inputs">
+            <div class="input-box">
+                <div class="input-hint">Quantity (Yds)</div>
+                <input type="number" class="input-field" id="cold-bleach-quantity" placeholder="0">
+            </div>
+            <div class="input-box">
+                <div class="input-hint">Pickup %</div>
+                <input type="number" class="input-field" id="cold-bleach-pickup" placeholder="0" max="100">
+            </div>
+        </div>
+        <div class="chemical-grid">
+            <div class="chemical-head">
+                <div class="chemical-header">Chemical</div>
+                <div class="chemical-header">GPL</div>
+                <div class="chemical-header">Consumption</div>
+                <div class="chemical-header">Chemical Rate</div>
+                <div class="chemical-header">Total Cost</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Caustic (NaOH)</div>
+                <input type="number" class="chemical-input" id="cold-bleach-caustic-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-caustic-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-caustic-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-caustic-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">H2O2</div>
+                <input type="number" class="chemical-input" id="cold-bleach-h2o2-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-h2o2-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-h2o2-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-h2o2-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Wetting</div>
+                <input type="number" class="chemical-input" id="cold-bleach-wetting-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-wetting-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-wetting-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-wetting-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Detergent</div>
+                <input type="number" class="chemical-input" id="cold-bleach-detergent-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-detergent-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-detergent-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-detergent-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Stabiliser</div>
+                <input type="number" class="chemical-input" id="cold-bleach-stabiliser-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-stabiliser-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-stabiliser-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-stabiliser-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Sequestering</div>
+                <input type="number" class="chemical-input" id="cold-bleach-sequestering-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="cold-bleach-sequestering-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="cold-bleach-sequestering-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="cold-bleach-sequestering-total">0.00</div>
+            </div>
+        </div>
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-label">Total Cost</div>
+                <div class="total-value" id="cold-bleach-total-cost">0.00</div>
+            </div>
+            <div class="total-box">
+                <div class="total-label">Average Cost</div>
+                <div class="total-value" id="cold-bleach-average-cost">0.00</div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="calculate-btn" id="calculate-cold-bleach-btn">Calculate Cold Bleach</button>
+            <button class="reset-btn" id="reset-cold-bleach-btn">Reset</button>
+        </div>
+    </div>
+
+    <!-- Mercerize Container -->
+    <div class="process-container" id="mercerize-container">
+        <button class="back-btn" id="back-mercerize-btn">← Back to Main</button>
+        <div class="app-header">
+            <h1 class="app-title">Mercerize Process</h1>
+            <p class="app-subtitle">Chemical Cost Calculator</p>
+        </div>
+        <div class="process-inputs">
+            <div class="input-box">
+                <div class="input-hint">Quantity (Yds)</div>
+                <input type="number" class="input-field" id="mercerize-quantity" placeholder="0">
+            </div>
+            <div class="input-box">
+                <div class="input-hint">Pickup %</div>
+                <input type="number" class="input-field" id="mercerize-pickup" placeholder="0" max="100">
+            </div>
+        </div>
+        <div class="chemical-grid">
+            <div class="chemical-head">
+                <div class="chemical-header">Chemical</div>
+                <div class="chemical-header">GPL</div>
+                <div class="chemical-header">Consumption</div>
+                <div class="chemical-header">Chemical Rate</div>
+                <div class="chemical-header">Total Cost</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Caustic (NaOH)</div>
+                <input type="number" class="chemical-input" id="mercerize-caustic-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="mercerize-caustic-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="mercerize-caustic-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="mercerize-caustic-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Mercerize Oil</div>
+                <input type="number" class="chemical-input" id="mercerize-oil-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="mercerize-oil-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="mercerize-oil-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="mercerize-oil-total">0.00</div>
+            </div>
+            <div class="chemical-row">
+                <div class="chemical-label">Acetic Acid</div>
+                <input type="number" class="chemical-input" id="mercerize-acetic-gpl" placeholder="0" step="0.01">
+                <div class="chemical-consumption" id="mercerize-acetic-consumption">0.00</div>
+                <input type="number" class="chemical-input" id="mercerize-acetic-rate" placeholder="0" step="0.01">
+                <div class="chemical-result" id="mercerize-acetic-total">0.00</div>
+            </div>
+        </div>
+        <div class="total-section">
+            <div class="total-box">
+                <div class="total-label">Total Cost</div>
+                <div class="total-value" id="mercerize-total-cost">0.00</div>
+            </div>
+            <div class="total-box">
+                <div class="total-label">Average Cost</div>
+                <div class="total-value" id="mercerize-average-cost">0.00</div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="calculate-btn" id="calculate-mercerize-btn">Calculate Mercerize</button>
+            <button class="reset-btn" id="reset-mercerize-btn">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const count1Input = document.getElementById('count1');
+            const count2Input = document.getElementById('count2');
+            const spandexInput = document.getElementById('spandex');
+            const epiInput = document.getElementById('epi');
+            const ppiInput = document.getElementById('ppi');
+            const widthInput = document.getElementById('width');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const gsmResult = document.getElementById('gsm-result');
+            const glmResult = document.getElementById('glm-result');
+
+            const mainContainer = document.getElementById('main-container');
+            const singeingContainer = document.getElementById('singeing-container');
+            const scouringContainer = document.getElementById('scouring-container');
+            const coldBleachContainer = document.getElementById('cold-bleach-container');
+            const mercerizeContainer = document.getElementById('mercerize-container');
+
+            const singeingBtn = document.getElementById('singeing-btn');
+            const coldBleachBtn = document.getElementById('cold-bleach-btn');
+            const scouringBtn = document.getElementById('scouring-btn');
+            const mercerizeBtn = document.getElementById('mercerize-btn');
+
+            const backBtn = document.getElementById('back-btn');
+            const backScouringBtn = document.getElementById('back-scouring-btn');
+            const backColdBleachBtn = document.getElementById('back-cold-bleach-btn');
+            const backMercerizeBtn = document.getElementById('back-mercerize-btn');
+
+            const quantityInput = document.getElementById('quantity');
+            const pickupInput = document.getElementById('pickup');
+            const scouringQuantityInput = document.getElementById('scouring-quantity');
+            const scouringPickupInput = document.getElementById('scouring-pickup');
+            const coldBleachQuantityInput = document.getElementById('cold-bleach-quantity');
+            const coldBleachPickupInput = document.getElementById('cold-bleach-pickup');
+            const mercerizeQuantityInput = document.getElementById('mercerize-quantity');
+            const mercerizePickupInput = document.getElementById('mercerize-pickup');
+
+            const enzymeGplInput = document.getElementById('enzyme-gpl');
+            const enzymeRateInput = document.getElementById('enzyme-rate');
+            const enzymeConsumption = document.getElementById('enzyme-consumption');
+            const enzymeTotal = document.getElementById('enzyme-total');
+            const wettingGplInput = document.getElementById('wetting-gpl');
+            const wettingRateInput = document.getElementById('wetting-rate');
+            const wettingConsumption = document.getElementById('wetting-consumption');
+            const wettingTotal = document.getElementById('wetting-total');
+            const detergentGplInput = document.getElementById('detergent-gpl');
+            const detergentRateInput = document.getElementById('detergent-rate');
+            const detergentConsumption = document.getElementById('detergent-consumption');
+            const detergentTotal = document.getElementById('detergent-total');
+            const sequesteringGplInput = document.getElementById('sequestering-gpl');
+            const sequesteringRateInput = document.getElementById('sequestering-rate');
+            const sequesteringConsumption = document.getElementById('sequestering-consumption');
+            const sequesteringTotal = document.getElementById('sequestering-total');
+            const totalCost = document.getElementById('total-cost');
+            const averageCost = document.getElementById('average-cost');
+
+            const causticGplInput = document.getElementById('caustic-gpl');
+            const causticRateInput = document.getElementById('caustic-rate');
+            const causticConsumption = document.getElementById('caustic-consumption');
+            const causticTotal = document.getElementById('caustic-total');
+            const h2o2GplInput = document.getElementById('h2o2-gpl');
+            const h2o2RateInput = document.getElementById('h2o2-rate');
+            const h2o2Consumption = document.getElementById('h2o2-consumption');
+            const h2o2Total = document.getElementById('h2o2-total');
+            const scouringWettingGplInput = document.getElementById('scouring-wetting-gpl');
+            const scouringWettingRateInput = document.getElementById('scouring-wetting-rate');
+            const scouringWettingConsumption = document.getElementById('scouring-wetting-consumption');
+            const scouringWettingTotal = document.getElementById('scouring-wetting-total');
+            const scouringDetergentGplInput = document.getElementById('scouring-detergent-gpl');
+            const scouringDetergentRateInput = document.getElementById('scouring-detergent-rate');
+            const scouringDetergentConsumption = document.getElementById('scouring-detergent-consumption');
+            const scouringDetergentTotal = document.getElementById('scouring-detergent-total');
+            const scouringStabiliserGplInput = document.getElementById('scouring-stabiliser-gpl');
+            const scouringStabiliserRateInput = document.getElementById('scouring-stabiliser-rate');
+            const scouringStabiliserConsumption = document.getElementById('scouring-stabiliser-consumption');
+            const scouringStabiliserTotal = document.getElementById('scouring-stabiliser-total');
+            const scouringSequesteringGplInput = document.getElementById('scouring-sequestering-gpl');
+            const scouringSequesteringRateInput = document.getElementById('scouring-sequestering-rate');
+            const scouringSequesteringConsumption = document.getElementById('scouring-sequestering-consumption');
+            const scouringSequesteringTotal = document.getElementById('scouring-sequestering-total');
+            const scouringTotalCost = document.getElementById('scouring-total-cost');
+            const scouringAverageCost = document.getElementById('scouring-average-cost');
+
+            const coldBleachCausticGplInput = document.getElementById('cold-bleach-caustic-gpl');
+            const coldBleachCausticRateInput = document.getElementById('cold-bleach-caustic-rate');
+            const coldBleachCausticConsumption = document.getElementById('cold-bleach-caustic-consumption');
+            const coldBleachCausticTotal = document.getElementById('cold-bleach-caustic-total');
+            const coldBleachH2o2GplInput = document.getElementById('cold-bleach-h2o2-gpl');
+            const coldBleachH2o2RateInput = document.getElementById('cold-bleach-h2o2-rate');
+            const coldBleachH2o2Consumption = document.getElementById('cold-bleach-h2o2-consumption');
+            const coldBleachH2o2Total = document.getElementById('cold-bleach-h2o2-total');
+            const coldBleachWettingGplInput = document.getElementById('cold-bleach-wetting-gpl');
+            const coldBleachWettingRateInput = document.getElementById('cold-bleach-wetting-rate');
+            const coldBleachWettingConsumption = document.getElementById('cold-bleach-wetting-consumption');
+            const coldBleachWettingTotal = document.getElementById('cold-bleach-wetting-total');
+            const coldBleachDetergentGplInput = document.getElementById('cold-bleach-detergent-gpl');
+            const coldBleachDetergentRateInput = document.getElementById('cold-bleach-detergent-rate');
+            const coldBleachDetergentConsumption = document.getElementById('cold-bleach-detergent-consumption');
+            const coldBleachDetergentTotal = document.getElementById('cold-bleach-detergent-total');
+            const coldBleachStabiliserGplInput = document.getElementById('cold-bleach-stabiliser-gpl');
+            const coldBleachStabiliserRateInput = document.getElementById('cold-bleach-stabiliser-rate');
+            const coldBleachStabiliserConsumption = document.getElementById('cold-bleach-stabiliser-consumption');
+            const coldBleachStabiliserTotal = document.getElementById('cold-bleach-stabiliser-total');
+            const coldBleachSequesteringGplInput = document.getElementById('cold-bleach-sequestering-gpl');
+            const coldBleachSequesteringRateInput = document.getElementById('cold-bleach-sequestering-rate');
+            const coldBleachSequesteringConsumption = document.getElementById('cold-bleach-sequestering-consumption');
+            const coldBleachSequesteringTotal = document.getElementById('cold-bleach-sequestering-total');
+            const coldBleachTotalCost = document.getElementById('cold-bleach-total-cost');
+            const coldBleachAverageCost = document.getElementById('cold-bleach-average-cost');
+
+            const mercerizeCausticGplInput = document.getElementById('mercerize-caustic-gpl');
+            const mercerizeCausticRateInput = document.getElementById('mercerize-caustic-rate');
+            const mercerizeCausticConsumption = document.getElementById('mercerize-caustic-consumption');
+            const mercerizeCausticTotal = document.getElementById('mercerize-caustic-total');
+            const mercerizeOilGplInput = document.getElementById('mercerize-oil-gpl');
+            const mercerizeOilRateInput = document.getElementById('mercerize-oil-rate');
+            const mercerizeOilConsumption = document.getElementById('mercerize-oil-consumption');
+            const mercerizeOilTotal = document.getElementById('mercerize-oil-total');
+            const mercerizeAceticGplInput = document.getElementById('mercerize-acetic-gpl');
+            const mercerizeAceticRateInput = document.getElementById('mercerize-acetic-rate');
+            const mercerizeAceticConsumption = document.getElementById('mercerize-acetic-consumption');
+            const mercerizeAceticTotal = document.getElementById('mercerize-acetic-total');
+            const mercerizeTotalCost = document.getElementById('mercerize-total-cost');
+            const mercerizeAverageCost = document.getElementById('mercerize-average-cost');
+
+            const calculateSingeingBtn = document.getElementById('calculate-singeing-btn');
+            const calculateScouringBtn = document.getElementById('calculate-scouring-btn');
+            const calculateColdBleachBtn = document.getElementById('calculate-cold-bleach-btn');
+            const calculateMercerizeBtn = document.getElementById('calculate-mercerize-btn');
+
+            const resetSingeingBtn = document.getElementById('reset-singeing-btn');
+            const resetScouringBtn = document.getElementById('reset-scouring-btn');
+            const resetColdBleachBtn = document.getElementById('reset-cold-bleach-btn');
+            const resetMercerizeBtn = document.getElementById('reset-mercerize-btn');
+
+            count1Input.addEventListener('input', function() { if (this.value.length >= 2) count2Input.focus(); });
+            count2Input.addEventListener('input', function() { if (this.value.length >= 2) epiInput.focus(); });
+            epiInput.addEventListener('input', function() { if (this.value.length >= 3) ppiInput.focus(); });
+            ppiInput.addEventListener('input', function() { if (this.value.length >= 2) spandexInput.focus(); });
+            spandexInput.addEventListener('input', function() { if (this.value.length >= 2) widthInput.focus(); });
+
+            [count1Input, count2Input, spandexInput, widthInput].forEach(input => {
+                input.addEventListener('input', function() { if (this.value.length > 2) this.value = this.value.slice(0, 2); });
+            });
+            [epiInput, ppiInput].forEach(input => {
+                input.addEventListener('input', function() { if (this.value.length > 3) this.value = this.value.slice(0, 3); });
+            });
+
+            function calculateValues() {
+                const count1 = parseFloat(count1Input.value) || 0;
+                const count2 = parseFloat(count2Input.value) || 0;
+                const spandex = parseFloat(spandexInput.value) || 0;
+                const epi = parseFloat(epiInput.value) || 0;
+                const ppi = parseFloat(ppiInput.value) || 0;
+                const width = parseFloat(widthInput.value) || 0;
+                let gsm = 0;
+                if (count1 > 0 && count2 > 0 && epi > 0 && ppi > 0) {
+                    gsm = (epi / count1 + ppi / count2) * 25.54;
+                    if (spandex > 0) gsm = gsm * (spandex / 10 / 100 + 1);
+                }
+                let glm = (gsm > 0 && width > 0) ? gsm * width / 39.37 : 0;
+                gsmResult.textContent = gsm.toFixed(2);
+                glmResult.textContent = glm.toFixed(2);
+            }
+
+            function calcChemRow(water, gplEl, rateEl, consEl, totalEl) {
+                const gpl = parseFloat(gplEl.value) || 0;
+                const rate = parseFloat(rateEl.value) || 0;
+                const cons = water * gpl / 1000;
+                const tot = cons * rate;
+                consEl.textContent = cons.toFixed(2);
+                totalEl.textContent = tot.toFixed(2);
+                return tot;
+            }
+
+            function calculateSingeing() {
+                const quantity = parseFloat(quantityInput.value) || 0;
+                const pickup = parseFloat(pickupInput.value) || 0;
+                const glm = parseFloat(glmResult.textContent) || 0;
+                const water = quantity / 1.0936 * glm / 1000 * (pickup / 100);
+                const total =
+                    calcChemRow(water, enzymeGplInput, enzymeRateInput, enzymeConsumption, enzymeTotal) +
+                    calcChemRow(water, wettingGplInput, wettingRateInput, wettingConsumption, wettingTotal) +
+                    calcChemRow(water, detergentGplInput, detergentRateInput, detergentConsumption, detergentTotal) +
+                    calcChemRow(water, sequesteringGplInput, sequesteringRateInput, sequesteringConsumption, sequesteringTotal);
+                totalCost.textContent = total.toFixed(2);
+                averageCost.textContent = (quantity > 0 ? total / quantity : 0).toFixed(2);
+            }
+
+            function calculateScouring() {
+                const quantity = parseFloat(scouringQuantityInput.value) || 0;
+                const pickup = parseFloat(scouringPickupInput.value) || 0;
+                const glm = parseFloat(glmResult.textContent) || 0;
+                const water = quantity / 1.0936 * glm / 1000 * (pickup / 100);
+                const total =
+                    calcChemRow(water, causticGplInput, causticRateInput, causticConsumption, causticTotal) +
+                    calcChemRow(water, h2o2GplInput, h2o2RateInput, h2o2Consumption, h2o2Total) +
+                    calcChemRow(water, scouringWettingGplInput, scouringWettingRateInput, scouringWettingConsumption, scouringWettingTotal) +
+                    calcChemRow(water, scouringDetergentGplInput, scouringDetergentRateInput, scouringDetergentConsumption, scouringDetergentTotal) +
+                    calcChemRow(water, scouringStabiliserGplInput, scouringStabiliserRateInput, scouringStabiliserConsumption, scouringStabiliserTotal) +
+                    calcChemRow(water, scouringSequesteringGplInput, scouringSequesteringRateInput, scouringSequesteringConsumption, scouringSequesteringTotal);
+                scouringTotalCost.textContent = total.toFixed(2);
+                scouringAverageCost.textContent = (quantity > 0 ? total / quantity : 0).toFixed(2);
+            }
+
+            function calculateColdBleach() {
+                const quantity = parseFloat(coldBleachQuantityInput.value) || 0;
+                const pickup = parseFloat(coldBleachPickupInput.value) || 0;
+                const glm = parseFloat(glmResult.textContent) || 0;
+                const water = quantity / 1.0936 * glm / 1000 * (pickup / 100);
+                const total =
+                    calcChemRow(water, coldBleachCausticGplInput, coldBleachCausticRateInput, coldBleachCausticConsumption, coldBleachCausticTotal) +
+                    calcChemRow(water, coldBleachH2o2GplInput, coldBleachH2o2RateInput, coldBleachH2o2Consumption, coldBleachH2o2Total) +
+                    calcChemRow(water, coldBleachWettingGplInput, coldBleachWettingRateInput, coldBleachWettingConsumption, coldBleachWettingTotal) +
+                    calcChemRow(water, coldBleachDetergentGplInput, coldBleachDetergentRateInput, coldBleachDetergentConsumption, coldBleachDetergentTotal) +
+                    calcChemRow(water, coldBleachStabiliserGplInput, coldBleachStabiliserRateInput, coldBleachStabiliserConsumption, coldBleachStabiliserTotal) +
+                    calcChemRow(water, coldBleachSequesteringGplInput, coldBleachSequesteringRateInput, coldBleachSequesteringConsumption, coldBleachSequesteringTotal);
+                coldBleachTotalCost.textContent = total.toFixed(2);
+                coldBleachAverageCost.textContent = (quantity > 0 ? total / quantity : 0).toFixed(2);
+            }
+
+            function calculateMercerize() {
+                const quantity = parseFloat(mercerizeQuantityInput.value) || 0;
+                const pickup = parseFloat(mercerizePickupInput.value) || 0;
+                const glm = parseFloat(glmResult.textContent) || 0;
+                const water = quantity / 1.0936 * glm / 1000 * (pickup / 100);
+                const total =
+                    calcChemRow(water, mercerizeCausticGplInput, mercerizeCausticRateInput, mercerizeCausticConsumption, mercerizeCausticTotal) +
+                    calcChemRow(water, mercerizeOilGplInput, mercerizeOilRateInput, mercerizeOilConsumption, mercerizeOilTotal) +
+                    calcChemRow(water, mercerizeAceticGplInput, mercerizeAceticRateInput, mercerizeAceticConsumption, mercerizeAceticTotal);
+                mercerizeTotalCost.textContent = total.toFixed(2);
+                mercerizeAverageCost.textContent = (quantity > 0 ? total / quantity : 0).toFixed(2);
+            }
+
+            function resetContainer(container) {
+                container.querySelectorAll('input').forEach(i => i.value = '');
+                container.querySelectorAll('.chemical-consumption, .chemical-result, .total-value').forEach(el => el.textContent = '0.00');
+            }
+
+            calculateBtn.addEventListener('click', calculateValues);
+            calculateSingeingBtn.addEventListener('click', calculateSingeing);
+            calculateScouringBtn.addEventListener('click', calculateScouring);
+            calculateColdBleachBtn.addEventListener('click', calculateColdBleach);
+            calculateMercerizeBtn.addEventListener('click', calculateMercerize);
+
+            resetSingeingBtn.addEventListener('click', () => resetContainer(singeingContainer));
+            resetScouringBtn.addEventListener('click', () => resetContainer(scouringContainer));
+            resetColdBleachBtn.addEventListener('click', () => resetContainer(coldBleachContainer));
+            resetMercerizeBtn.addEventListener('click', () => resetContainer(mercerizeContainer));
+
+            [count1Input, count2Input, spandexInput, epiInput, ppiInput, widthInput].forEach(input => {
+                input.addEventListener('keyup', e => { if (e.key === 'Enter') calculateValues(); });
+            });
+
+            function showContainer(target) {
+                [mainContainer, singeingContainer, scouringContainer, coldBleachContainer, mercerizeContainer].forEach(c => c.style.display = 'none');
+                target.style.display = 'block';
+                history.pushState(null, null, window.location.href);
+            }
+
+            singeingBtn.addEventListener('click', () => showContainer(singeingContainer));
+            coldBleachBtn.addEventListener('click', () => showContainer(coldBleachContainer));
+            scouringBtn.addEventListener('click', () => showContainer(scouringContainer));
+            mercerizeBtn.addEventListener('click', () => showContainer(mercerizeContainer));
+
+            [backBtn, backScouringBtn, backColdBleachBtn, backMercerizeBtn].forEach(b => {
+                b.addEventListener('click', () => showContainer(mainContainer));
+            });
+
+            // Initialize example values
+            count1Input.value = '20'; count2Input.value = '16'; spandexInput.value = '0';
+            epiInput.value = '128'; ppiInput.value = '60'; widthInput.value = '58';
+            calculateValues();
+
+            quantityInput.value = '1000'; pickupInput.value = '90';
+            enzymeGplInput.value = '1'; enzymeRateInput.value = '150';
+            wettingGplInput.value = '1'; wettingRateInput.value = '120';
+            detergentGplInput.value = '1'; detergentRateInput.value = '80';
+            sequesteringGplInput.value = '1'; sequesteringRateInput.value = '200';
+            calculateSingeing();
+
+            scouringQuantityInput.value = '1500'; scouringPickupInput.value = '95';
+            causticGplInput.value = '40'; causticRateInput.value = '65';
+            h2o2GplInput.value = '10.6'; h2o2RateInput.value = '49';
+            scouringWettingGplInput.value = '2'; scouringWettingRateInput.value = '452';
+            scouringDetergentGplInput.value = '3'; scouringDetergentRateInput.value = '85';
+            scouringStabiliserGplInput.value = '4'; scouringStabiliserRateInput.value = '325';
+            scouringSequesteringGplInput.value = '4'; scouringSequesteringRateInput.value = '180';
+            calculateScouring();
+
+            coldBleachQuantityInput.value = '1000'; coldBleachPickupInput.value = '90';
+            coldBleachCausticGplInput.value = '40'; coldBleachCausticRateInput.value = '65';
+            coldBleachH2o2GplInput.value = '45'; coldBleachH2o2RateInput.value = '49';
+            coldBleachWettingGplInput.value = '10'; coldBleachWettingRateInput.value = '525';
+            coldBleachDetergentGplInput.value = '0'; coldBleachDetergentRateInput.value = '90';
+            coldBleachSequesteringGplInput.value = '1.5'; coldBleachSequesteringRateInput.value = '190';
+            coldBleachStabiliserGplInput.value = '4'; coldBleachStabiliserRateInput.value = '325';
+            calculateColdBleach();
+
+            mercerizeQuantityInput.value = '1000'; mercerizePickupInput.value = '65';
+            mercerizeCausticGplInput.value = '240'; mercerizeCausticRateInput.value = '65';
+            mercerizeOilGplInput.value = '2.0'; mercerizeOilRateInput.value = '140';
+            mercerizeAceticGplInput.value = '1.5'; mercerizeAceticRateInput.value = '160';
+            calculateMercerize();
+
+            window.addEventListener('popstate', function() {
+                if (mainContainer.style.display === 'none') {
+                    showContainer(mainContainer);
+                } else {
+                    if (confirm('আপনি কি অ্যাপ থেকে বের হতে চান?')) {
+                        if (navigator.app) navigator.app.exitApp();
+                        else if (navigator.device) navigator.device.exitApp();
+                        else window.close();
+                    } else {
+                        history.pushState(null, null, window.location.href);
+                    }
+                }
+            });
+            // history.pushState is already handled on navigation
+        });
+    </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const $ = id => document.getElementById(id);
+      const YD_TO_M = 0.9144;
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const num = el => parseFloat(((el && el.textContent) || '').replace(/,/g, '')) || 0;
+      const fmt = n => n.toFixed(2);
+
+      const DICT = {
+        'Textile Help': 'টেক্সটাইল হেল্প', 'Fabric GSM & GLM Calculator': 'কাপড়ের GSM ও GLM ক্যালকুলেটর',
+        'Chemical Cost Calculator': 'কেমিক্যাল খরচ ক্যালকুলেটর', 'Count1': 'কাউন্ট ১', 'Count2': 'কাউন্ট ২',
+        'Spandex %': 'স্প্যানডেক্স %', 'Width': 'প্রস্থ', 'GSM': 'GSM', 'GLM': 'GLM', 'Calculate': 'হিসাব করুন',
+        'Processes': 'প্রসেসসমূহ', 'Singeing': 'সিঙ্গিং', 'Cold Bleach': 'কোল্ড ব্লিচ', 'Mercerize': 'মার্সারাইজ',
+        'Scouring Bleach & Solomatic': 'স্কোরিং ব্লিচ ও সোলোম্যাটিক', 'Singeing Process': 'সিঙ্গিং প্রসেস',
+        'Cold Bleach Process': 'কোল্ড ব্লিচ প্রসেস', 'Scouring Bleach & Solomatic Process': 'স্কোরিং ব্লিচ ও সোলোম্যাটিক প্রসেস',
+        'Mercerize Process': 'মার্সারাইজ প্রসেস', '← Back to Main': '← মূল পাতায়', 'Quantity (Yds)': 'পরিমাণ (ইয়ার্ড)',
+        'Pickup %': 'পিকআপ %', 'Chemical': 'কেমিক্যাল', 'GPL': 'GPL (গ্রাম/লিটার)', 'Consumption': 'ব্যবহার',
+        'Chemical Rate': 'কেমিক্যাল রেট', 'Total Cost': 'মোট খরচ', 'Average Cost': 'গড় খরচ', 'Enzyme': 'এনজাইম',
+        'Wetting': 'ওয়েটিং', 'Detergent': 'ডিটারজেন্ট', 'Sequestering': 'সিকোয়েস্টারিং', 'Stabiliser': 'স্টেবিলাইজার',
+        'Caustic (NaOH)': 'কস্টিক (NaOH)', 'H2O2': 'H2O2', 'Mercerize Oil': 'মার্সারাইজ অয়েল', 'Acetic Acid': 'অ্যাসিটিক অ্যাসিড',
+        'Calculate Singeing': 'সিঙ্গিং হিসাব করুন', 'Calculate Scouring': 'স্কোরিং হিসাব করুন',
+        'Calculate Cold Bleach': 'কোল্ড ব্লিচ হিসাব করুন', 'Calculate Mercerize': 'মার্সারাইজ হিসাব করুন', 'Reset': 'রিসেট',
+        'Batch Summary': 'সব প্রসেসের সারসংক্ষেপ', 'Process': 'প্রসেস', 'Total': 'মোট', 'Average': 'গড়',
+        'Grand Total': 'সর্বমোট', 'Share on WhatsApp': 'WhatsApp-এ শেয়ার', 'Print': 'প্রিন্ট',
+        'Chemical Price List': 'কেমিক্যালের দাম তালিকা', 'Save prices': 'দাম সেভ করুন', 'Recipes': 'রেসিপি',
+        'Save': 'সেভ', 'Load': 'লোড', 'Delete': 'মুছুন', 'Apply saved prices': 'সেভ করা দাম বসান',
+        'History': 'হিসাবের ইতিহাস', 'Clear history': 'ইতিহাস মুছুন', 'No history yet': 'এখনো কোনো ইতিহাস নেই',
+        'No recipes': 'কোনো রেসিপি নেই', '⬇ Download App': '⬇ অ্যাপ ডাউনলোড'
+      };
+
+      let lang = store.get('tx_lang', 'en');
+      let unit = store.get('tx_unit', 'yd');
+      const T = s => (lang === 'bn' && DICT[s]) || s;
+
+      const PAGES = [
+        { id: 'main-container', name: 'Textile Help', main: true, calc: 'calculate-btn' },
+        { id: 'singeing-container', name: 'Singeing', calc: 'calculate-singeing-btn', total: 'total-cost', avg: 'average-cost' },
+        { id: 'scouring-container', name: 'Scouring Bleach & Solomatic', calc: 'calculate-scouring-btn', total: 'scouring-total-cost', avg: 'scouring-average-cost' },
+        { id: 'cold-bleach-container', name: 'Cold Bleach', calc: 'calculate-cold-bleach-btn', total: 'cold-bleach-total-cost', avg: 'cold-bleach-average-cost' },
+        { id: 'mercerize-container', name: 'Mercerize', calc: 'calculate-mercerize-btn', total: 'mercerize-total-cost', avg: 'mercerize-average-cost' }
+      ];
+      const procPages = PAGES.slice(1);
+
+      document.querySelectorAll('.chemical-row').forEach(row => {
+        row.dataset.key = row.querySelector('.chemical-label').textContent.trim();
+      });
+
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      document.body.appendChild(toast);
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // Top tools on main page (language, theme, unit)
+      const topTools = document.createElement('div');
+      topTools.className = 'top-tools';
+      topTools.innerHTML =
+        '<button class="tool-btn" id="lang-btn"></button>' +
+        '<button class="tool-btn" id="theme-btn"></button>' +
+        '<button class="tool-btn" id="unit-btn"></button>';
+      document.querySelector('#main-container .app-header').appendChild(topTools);
+
+      // Recipes bar ONLY on process pages (DISABLED on Home/Main page)
+      const allRecipes = () => store.get('tx_recipes', {});
+      function refreshRecipeSelect(page, bar) {
+        const names = Object.keys(allRecipes()[page.id] || {});
+        bar.querySelector('.rec-select').innerHTML = names.length
+          ? names.map(n => '<option>' + esc(n) + '</option>').join('')
+          : '<option value="">' + T('No recipes') + '</option>';
+      }
+      function saveRecipe(page, bar) {
+        const name = bar.querySelector('.rec-name').value.trim();
+        if (!name) return showToast('Enter a recipe name');
+        const vals = {};
+        document.querySelectorAll('#' + page.id + ' input.input-field, #' + page.id + ' input.chemical-input')
+          .forEach(i => { if (i.id) vals[i.id] = i.value; });
+        const all = allRecipes();
+        all[page.id] = all[page.id] || {};
+        all[page.id][name] = vals;
+        store.set('tx_recipes', all);
+        bar.querySelector('.rec-name').value = '';
+        refreshRecipeSelect(page, bar);
+        bar.querySelector('.rec-select').value = name;
+        showToast('Recipe saved: ' + name);
+      }
+      function loadRecipe(page, bar) {
+        const name = bar.querySelector('.rec-select').value;
+        const rec = (allRecipes()[page.id] || {})[name];
+        if (!rec) return showToast('No recipe selected');
+        Object.keys(rec).forEach(id => { const i = $(id); if (i) i.value = rec[id]; });
+        $(page.calc).click();
+        showToast('Recipe loaded: ' + name);
+      }
+      function deleteRecipe(page, bar) {
+        const name = bar.querySelector('.rec-select').value;
+        const all = allRecipes();
+        if (!all[page.id] || !all[page.id][name]) return showToast('No recipe selected');
+        delete all[page.id][name];
+        store.set('tx_recipes', all);
+        refreshRecipeSelect(page, bar);
+        showToast('Recipe deleted');
+      }
+      function applyPrices(page) {
+        const prices = store.get('tx_prices', {});
+        document.querySelectorAll('#' + page.id + ' .chemical-row').forEach(row => {
+          const p = prices[row.dataset.key];
+          if (p === undefined) return;
+          const rate = row.querySelectorAll('input.chemical-input')[1];
+          if (rate) rate.value = p;
+        });
+        showToast('Saved prices applied. Press Calculate.');
+      }
+
+      procPages.forEach(page => {
+        const bar = document.createElement('div');
+        bar.className = 'tools-bar';
+        bar.innerHTML =
+          '<span class="tools-label">Recipes</span>' +
+          '<input type="text" class="rec-name" placeholder="Recipe name">' +
+          '<button class="tool-btn rec-save">Save</button>' +
+          '<select class="rec-select"></select>' +
+          '<button class="tool-btn rec-load">Load</button>' +
+          '<button class="tool-btn rec-del">Delete</button>' +
+          '<button class="tool-btn price-apply">Apply saved prices</button>';
+        document.querySelector('#' + page.id + ' .back-btn').after(bar);
+        bar.querySelector('.rec-save').addEventListener('click', () => saveRecipe(page, bar));
+        bar.querySelector('.rec-load').addEventListener('click', () => loadRecipe(page, bar));
+        bar.querySelector('.rec-del').addEventListener('click', () => deleteRecipe(page, bar));
+        bar.querySelector('.price-apply').addEventListener('click', () => applyPrices(page));
+        refreshRecipeSelect(page, bar);
+      });
+
+      // Panels on main page: batch summary, price list, history
+      const keys = [];
+      document.querySelectorAll('.chemical-row').forEach(r => { if (!keys.includes(r.dataset.key)) keys.push(r.dataset.key); });
+      const panels = document.createElement('div');
+      panels.className = 'panels';
+      panels.innerHTML =
+        '<details class="panel" open><summary>Batch Summary</summary><div class="panel-body">' +
+          '<table class="batch-table"><thead><tr><th>Process</th><th>Total</th><th>Average</th></tr></thead>' +
+          '<tbody id="batch-body"></tbody><tfoot><tr><th>Grand Total</th><th colspan="2" id="batch-grand">৳ 0.00</th></tr></tfoot></table>' +
+          '<div class="panel-actions"><button class="tool-btn" id="share-btn">Share on WhatsApp</button><button class="tool-btn" id="print-btn">Print</button></div>' +
+        '</div></details>' +
+        '<details class="panel"><summary>Chemical Price List</summary><div class="panel-body">' +
+          '<div class="price-grid" id="price-grid"></div>' +
+          '<div class="panel-actions"><button class="tool-btn" id="save-prices-btn">Save prices</button></div>' +
+        '</div></details>' +
+        '<details class="panel"><summary>History</summary><div class="panel-body">' +
+          '<div id="hist-list"></div>' +
+          '<div class="panel-actions"><button class="tool-btn" id="clear-hist-btn">Clear history</button></div>' +
+        '</div></details>';
+      document.querySelector('#main-container .credit').before(panels);
+
+      const savedPrices = store.get('tx_prices', {});
+      $('price-grid').innerHTML = keys.map(k =>
+        '<span class="pl-label">' + esc(k) + '</span>' +
+        '<input type="number" step="0.01" class="pl-input" data-key="' + esc(k) + '" value="' + (savedPrices[k] ?? '') + '" placeholder="0">'
+      ).join('');
+      $('save-prices-btn').addEventListener('click', () => {
+        const p = {};
+        $('price-grid').querySelectorAll('.pl-input').forEach(i => { if (i.value !== '') p[i.dataset.key] = Number(i.value); });
+        store.set('tx_prices', p);
+        showToast('Prices saved');
+      });
+
+      let lastBatch = [], lastGrand = 0;
+      function refreshBatch() {
+        lastBatch = procPages.map(p => ({ name: p.name, total: num($(p.total)), avg: num($(p.avg)) }));
+        lastGrand = lastBatch.reduce((s, r) => s + r.total, 0);
+        $('batch-body').innerHTML = lastBatch.map(r =>
+          '<tr><td>' + T(r.name) + '</td><td>' + fmt(r.total) + '</td><td>' + fmt(r.avg) + '</td></tr>'
+        ).join('');
+        $('batch-grand').textContent = '৳ ' + fmt(lastGrand);
+      }
+      $('share-btn').addEventListener('click', () => {
+        const lines = ['Textile Help - Batch Summary'];
+        lastBatch.forEach(r => lines.push(r.name + ': ৳ ' + fmt(r.total)));
+        lines.push('Grand Total: ৳ ' + fmt(lastGrand));
+        window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+      });
+      $('print-btn').addEventListener('click', () => window.print());
+
+      procPages.forEach(p => {
+        p.alt = document.createElement('div');
+        p.alt.className = 'alt-val';
+        $(p.avg).parentElement.appendChild(p.alt);
+      });
+      function refreshAlt() {
+        procPages.forEach(p => {
+          const perM = num($(p.avg)) / YD_TO_M;
+          p.alt.style.display = unit === 'm' ? 'block' : 'none';
+          p.alt.textContent = '≈ ৳ ' + fmt(perM) + (lang === 'bn' ? ' প্রতি মিটার' : ' per metre');
+        });
+      }
+
+      function renderHistory() {
+        const list = store.get('tx_history', []);
+        $('hist-list').innerHTML = list.length
+          ? list.map(h => '<div class="hist-item"><span>' + esc(h.s) + '</span><span class="muted">' + esc(h.t) + '</span></div>').join('')
+          : '<div class="muted">' + T('No history yet') + '</div>';
+      }
+      function pushHistory(s) {
+        const list = store.get('tx_history', []);
+        list.unshift({ s: s, t: new Date().toLocaleString() });
+        store.set('tx_history', list.slice(0, 30));
+        renderHistory();
+      }
+      $('clear-hist-btn').addEventListener('click', () => { store.set('tx_history', []); renderHistory(); showToast('History cleared'); });
+
+      function refreshAll() { refreshBatch(); refreshAlt(); }
+
+      function validate(page) {
+        const inputs = document.querySelectorAll('#' + page.id + ' input.input-field, #' + page.id + ' input.chemical-input');
+        for (const i of inputs) {
+          if (i.classList.contains('input-field') && i.value.trim() === '') return 'Please fill in all main fields';
+          if (i.value !== '' && Number(i.value) < 0) return 'Values cannot be negative';
+          if (/pickup$/.test(i.id) && Number(i.value) > 100) return 'Pickup % cannot be more than 100';
+        }
+        return null;
+      }
+      PAGES.forEach(page => {
+        const btn = $(page.calc);
+        btn.addEventListener('click', e => {
+          const err = validate(page);
+          if (err) { e.preventDefault(); e.stopImmediatePropagation(); showToast(err); }
+        }, true);
+        btn.addEventListener('click', () => {
+          const s = page.main
+            ? 'GSM ' + $('gsm-result').textContent + ', GLM ' + $('glm-result').textContent
+            : 'Total ৳ ' + $(page.total).textContent + ', Average ৳ ' + $(page.avg).textContent;
+          pushHistory(page.name + ': ' + s);
+          refreshAll();
+        });
+      });
+
+      function applyTheme(t) {
+        document.body.dataset.theme = t;
+        $('theme-btn').textContent = t === 'dark' ? '☀ Light' : '🌙 Dark';
+        store.set('tx_theme', t);
+      }
+      $('theme-btn').addEventListener('click', () => applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      function applyUnit(u) {
+        unit = u;
+        store.set('tx_unit', u);
+        $('unit-btn').textContent = u === 'm' ? 'Unit: Metre' : 'Unit: Yard';
+        refreshAlt();
+      }
+      $('unit-btn').addEventListener('click', () => applyUnit(unit === 'm' ? 'yd' : 'm'));
+
+      function translate(l) {
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        let n;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(node => {
+          const p = node.parentNode;
+          if (!p || /^(SCRIPT|STYLE|OPTION)$/.test(p.nodeName)) return;
+          const trimmed = node.nodeValue.trim();
+          if (!trimmed) return;
+          if (l === 'bn') {
+            const en = node.__en || trimmed;
+            if (DICT[en]) { node.__en = en; node.nodeValue = node.nodeValue.replace(trimmed, DICT[en]); }
+          } else if (node.__en) {
+            node.nodeValue = node.nodeValue.replace(trimmed, node.__en);
+            node.__en = null;
+          }
+        });
+      }
+      function applyLang(l) {
+        lang = l;
+        store.set('tx_lang', l);
+        translate(l);
+        $('lang-btn').textContent = l === 'bn' ? 'English' : 'বাংলা';
+        procPages.forEach(p => { const b = document.querySelector('#' + p.id + ' .tools-bar'); if (b) refreshRecipeSelect(p, b); });
+        renderHistory();
+        refreshAll();
+      }
+      $('lang-btn').addEventListener('click', () => applyLang(lang === 'bn' ? 'en' : 'bn'));
+
+      applyTheme(store.get('tx_theme', 'light'));
+      applyUnit(unit);
+      applyLang(lang);
+    });
+    </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const $ = id => document.getElementById(id);
+      const YD_TO_M = 0.9144;
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      };
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const num = el => parseFloat(((el && el.textContent) || '').replace(/,/g, '')) || 0;
+      const fmt = n => n.toFixed(2);
+      const showToast = m => { const t = document.querySelector('.toast'); if (!t) return; t.textContent = m; t.classList.add('show'); clearTimeout(window.__rt); window.__rt = setTimeout(() => t.classList.remove('show'), 2600); };
+      const todayStr = () => { const d = new Date(); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+
+      const PROCS = [
+        { key: 'singeing', id: 'singeing-container', name: 'Singeing', total: 'total-cost', avg: 'average-cost', qty: 'quantity', pickup: 'pickup' },
+        { key: 'scouring', id: 'scouring-container', name: 'Scouring Bleach & Solomatic', total: 'scouring-total-cost', avg: 'scouring-average-cost', qty: 'scouring-quantity', pickup: 'scouring-pickup' },
+        { key: 'cold', id: 'cold-bleach-container', name: 'Cold Bleach', total: 'cold-bleach-total-cost', avg: 'cold-bleach-average-cost', qty: 'cold-bleach-quantity', pickup: 'cold-bleach-pickup' },
+        { key: 'mercerize', id: 'mercerize-container', name: 'Mercerize', total: 'mercerize-total-cost', avg: 'mercerize-average-cost', qty: 'mercerize-quantity', pickup: 'mercerize-pickup' }
+      ];
+      const COST_FIELDS = [['po', 'PO No.'], ['customer', 'Customer'], ['construction', 'Construction'], ['design', 'Fabric Design'], ['colour', 'Colour'], ['qty', 'Quantity (Yds)'], ['lot', 'Lot / Batch'], ['date', 'Date']];
+      const GSM_FIELDS = [['po', 'PO No.'], ['customer', 'Customer'], ['construction', 'Construction'], ['design', 'Fabric Design'], ['colour', 'Colour'], ['width', 'Width'], ['gsm', 'GSM (manual)'], ['glm', 'GLM (manual)'], ['date', 'Date']];
+
+      function showPage(id) {
+        document.querySelectorAll('.container, .process-container').forEach(c => c.style.display = 'none');
+        $(id).style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+      const mainBtns = document.querySelector('#main-container .additional-buttons');
+      const reportRow = document.createElement('div');
+      reportRow.className = 'additional-buttons';
+      reportRow.style.marginTop = '10px';
+      reportRow.innerHTML = '<button class="additional-btn" id="costing-btn">Costing Report</button><button class="additional-btn" id="gsm-btn">GSM / GLM Report</button>';
+      mainBtns.after(reportRow);
+      $('costing-btn').addEventListener('click', () => showPage('costing-container'));
+      $('gsm-btn').addEventListener('click', () => showPage('gsm-container'));
+
+      function formHTML(fields, prefix) {
+        return '<div class="rf-grid">' + fields.map(([k, l]) => {
+          const type = k === 'date' ? 'date' : (['qty', 'gsm', 'glm', 'width'].includes(k) ? 'number' : 'text');
+          return '<label class="rf"><span>' + l + '</span><input id="' + prefix + '-' + k + '" type="' + type + '"' + (type === 'number' ? ' step="any"' : '') + '></label>';
+        }).join('') + '</div>';
+      }
+      function makePage(id, title, sub, fields, prefix, btnLabel) {
+        const c = document.createElement('div');
+        c.className = 'process-container';
+        c.id = id;
+        c.innerHTML =
+          '<button class="back-btn rp-back rp-hide-print">← Back to Main</button>' +
+          '<div class="app-header rp-hide-print"><h1 class="app-title">' + title + '</h1><p class="app-subtitle">' + sub + '</p></div>' +
+          '<div class="panel rp-form rp-hide-print"><div class="panel-body">' + formHTML(fields, prefix) +
+            '<div class="panel-actions"><button class="tool-btn rp-gen" style="font-size:15px;padding:11px 22px">' + btnLabel + '</button></div></div></div>' +
+          '<div class="rp-output"></div>' +
+          '<div class="panel-actions rp-print-row rp-hide-print" style="display:none"><button class="tool-btn rp-print">Print / Save PDF</button></div>' +
+          '<div class="panel rp-saved-wrap rp-hide-print"><div class="section-label">Saved reports</div><div class="rp-saved"></div></div>';
+        document.body.appendChild(c);
+        return c;
+      }
+      const costPage = makePage('costing-container', 'Costing Report', 'Average costing · Singeing, Bleach & Mercerize', COST_FIELDS, 'rc', 'Generate costing report');
+      const selBox = document.createElement('div');
+      selBox.className = 'proc-select';
+      const savedSel = store.get('tx_costsel', {});
+      selBox.innerHTML = '<span class="section-label">Include in report</span>' + PROCS.map(p =>
+        '<label><input type="checkbox" id="rc-sel-' + p.key + '"' + (savedSel[p.key] === false ? '' : ' checked') + '> ' + esc(p.name) + '</label>'
+      ).join('');
+      const costActions = costPage.querySelector('.rp-form .panel-actions');
+      costActions.parentNode.insertBefore(selBox, costActions);
+
+      const gsmPage = makePage('gsm-container', 'GSM / GLM Report', 'Manual GSM & GLM report', GSM_FIELDS, 'rg', 'Generate report');
+
+      function readForm(prefix, fields) {
+        const o = {};
+        fields.forEach(([k]) => { o[k] = ($(prefix + '-' + k) || { value: '' }).value.trim(); });
+        return o;
+      }
+      function infoTable(pairs) {
+        let rows = '';
+        for (let i = 0; i < pairs.length; i += 2) {
+          const a = pairs[i], b = pairs[i + 1] || ['', ''];
+          rows += '<tr><td>' + esc(a[0]) + '</td><td>' + esc(a[1] || '-') + '</td><td>' + esc(b[0]) + '</td><td>' + esc(b[1] || (b[0] ? '-' : '')) + '</td></tr>';
+        }
+        return '<table class="rep-info">' + rows + '</table>';
+      }
+      const signRow = '<div class="rep-sign"><span>Prepared by</span><span>Checked by</span><span>Approved by</span></div>';
+
+      function rowsOf(p) {
+        return [...document.querySelectorAll('#' + p.id + ' .chemical-row')].map(r => {
+          const ins = r.querySelectorAll('input.chemical-input');
+          return {
+            name: r.dataset.key,
+            gpl: ins[0] ? ins[0].value : '',
+            cons: r.querySelector('.chemical-consumption').textContent.trim(),
+            rate: ins[1] ? ins[1].value : '',
+            total: r.querySelector('.chemical-result').textContent.trim()
+          };
+        });
+      }
+      function procTable(d) {
+        const rows = d.rows.filter(r => r.total !== '0.00' && r.total !== '');
+        const body = rows.length
+          ? rows.map(r => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.gpl) + '</td><td>' + esc(r.cons) + '</td><td>' + esc(r.rate) + '</td><td>' + esc(r.total) + '</td></tr>').join('')
+          : '<tr><td colspan="5">No chemicals</td></tr>';
+        return '<h3>' + esc(d.p.name) + '</h3>' +
+          '<div class="rep-meta">Quantity: ' + esc($(d.p.qty).value || '-') + ' yds · Pickup: ' + esc(d.pickup || '-') + '%</div>' +
+          '<table class="rep-table"><thead><tr><th>Chemical</th><th>GPL</th><th>Consumption</th><th>Rate</th><th>Total (৳)</th></tr></thead>' +
+          '<tbody>' + body + '</tbody><tfoot><tr><th colspan="4">Process total (৳)</th><th>' + fmt(d.total) + '</th></tr></tfoot></table>';
+      }
+      function buildCosting() {
+        const h = readForm('rc', COST_FIELDS);
+        store.set('tx_costhdr', { po: h.po, customer: h.customer, construction: h.construction, design: h.design, colour: h.colour, qty: h.qty, lot: h.lot });
+        const sel = {};
+        PROCS.forEach(p => { sel[p.key] = $('rc-sel-' + p.key).checked; });
+        store.set('tx_costsel', sel);
+        const chosen = PROCS.filter(p => sel[p.key]);
+        if (!chosen.length) { showToast('Select at least one process'); return null; }
+        const procs = chosen.map(p => ({
+          p: p, rows: rowsOf(p), total: num($(p.total)), avg: num($(p.avg)),
+          qty: parseFloat($(p.qty).value) || 0, pickup: $(p.pickup).value
+        }));
+        const byKey = k => procs.find(d => d.p.key === k);
+        const qty = parseFloat(h.qty) || procs[0].qty;
+        const grand = procs.reduce((t, d) => t + d.total, 0);
+        const perYd = qty ? grand / qty : 0;
+        const perM = perYd / YD_TO_M;
+
+        let body = '';
+        if (byKey('singeing')) body += '<h3>Singeing</h3>' + procTable(byKey('singeing'));
+        const bleach = [byKey('scouring'), byKey('cold')].filter(Boolean);
+        if (bleach.length) body += '<h3>Bleach</h3>' + bleach.map(procTable).join('');
+        if (byKey('mercerize')) body += '<h3>Mercerize</h3>' + procTable(byKey('mercerize'));
+
+        const sumRows = procs.map(d =>
+          '<tr><td>' + esc(d.p.name) + '</td><td>' + fmt(d.total) + '</td><td>' + fmt(d.avg) + '</td><td>' + fmt(d.avg / YD_TO_M) + '</td></tr>'
+        ).join('');
+
+        const html =
+          '<div class="rep">' +
+            '<div class="rep-head"><div><h2>Costing Report</h2><p>Textile Help · Fabric Processing</p></div><div class="rep-date">' + esc(h.date) + '</div></div>' +
+            infoTable([
+              ['PO No.', h.po], ['Customer', h.customer], ['Construction', h.construction], ['Fabric Design', h.design],
+              ['Colour', h.colour], ['Quantity (Yds)', qty ? String(qty) : ''], ['Lot / Batch', h.lot],
+              ['GSM / GLM (calc)', $('gsm-result').textContent + ' / ' + $('glm-result').textContent]
+            ]) +
+            body +
+            '<h3>Summary</h3>' +
+            '<table class="rep-table"><thead><tr><th>Process</th><th>Total (৳)</th><th>Avg / Yd (৳)</th><th>Avg / m (৳)</th></tr></thead>' +
+            '<tbody>' + sumRows + '</tbody>' +
+            '<tfoot><tr><th>Grand Total</th><th>' + fmt(grand) + '</th><th>' + fmt(perYd) + '</th><th>' + fmt(perM) + '</th></tr></tfoot></table>' +
+            '<div class="rep-sum">' +
+              '<div class="rep-kpi">Average cost per yard<b>৳ ' + fmt(perYd) + '</b></div>' +
+              '<div class="rep-kpi">Average cost per metre<b>৳ ' + fmt(perM) + '</b></div>' +
+            '</div>' + signRow +
+          '</div>';
+        return { title: 'PO ' + (h.po || '-') + ' · ' + (h.customer || '-') + (h.colour ? ' · ' + h.colour : ''), html: html };
+      }
+
+      function buildGsm() {
+        const h = readForm('rg', GSM_FIELDS);
+        if (!h.gsm || !h.glm) { showToast('Enter GSM and GLM'); return null; }
+        const html =
+          '<div class="rep">' +
+            '<div class="rep-head"><div><h2>GSM / GLM Report</h2><p>Textile Help · Fabric Specification</p></div><div class="rep-date">' + esc(h.date) + '</div></div>' +
+            infoTable([['PO No.', h.po], ['Customer', h.customer], ['Construction', h.construction], ['Fabric Design', h.design], ['Colour', h.colour], ['Width', h.width]]) +
+            '<div class="rep-sum"><div class="rep-kpi">GSM<b>' + esc(h.gsm) + '</b></div><div class="rep-kpi">GLM<b>' + esc(h.glm) + '</b></div></div>' +
+            signRow +
+          '</div>';
+        return { title: 'PO ' + (h.po || '-') + ' · GSM ' + h.gsm + ' / GLM ' + h.glm, html: html };
+      }
+
+      function renderSaved(c, key) {
+        const list = store.get(key, []);
+        c.querySelector('.rp-saved').innerHTML = list.length
+          ? list.map((r, i) => '<div class="hist-item"><span>' + esc(r.title) + '</span><span class="muted">' + esc(r.date) + '</span>' +
+              '<span><button class="tool-btn rp-open" data-i="' + i + '">Open</button> <button class="tool-btn rp-rm" data-i="' + i + '">Delete</button></span></div>').join('')
+          : '<div class="muted">No saved reports yet</div>';
+      }
+      function printPage(c) {
+        c.classList.add('show-print');
+        document.body.classList.add('print-report');
+        const done = () => {
+          c.classList.remove('show-print');
+          document.body.classList.remove('print-report');
+          window.removeEventListener('afterprint', done);
+        };
+        window.addEventListener('afterprint', done);
+        window.print();
+      }
+      function setupPage(c, key, build) {
+        renderSaved(c, key);
+        const showOutput = html => {
+          c.querySelector('.rp-output').innerHTML = html;
+          c.querySelector('.rp-print-row').style.display = 'flex';
+          window.scrollTo(0, 0);
+        };
+        c.addEventListener('click', e => {
+          const t = e.target;
+          if (t.classList.contains('rp-back')) return showPage('main-container');
+          if (t.classList.contains('rp-print')) return printPage(c);
+          if (t.classList.contains('rp-gen')) {
+            const r = build();
+            if (!r) return;
+            showOutput(r.html);
+            const list = store.get(key, []);
+            list.unshift({ title: r.title, date: new Date().toLocaleString(), html: r.html });
+            store.set(key, list.slice(0, 50));
+            renderSaved(c, key);
+            showToast('Report generated');
+          }
+          if (t.classList.contains('rp-open')) {
+            const r = store.get(key, [])[Number(t.dataset.i)];
+            if (r) showOutput(r.html);
+          }
+          if (t.classList.contains('rp-rm')) {
+            const list = store.get(key, []);
+            list.splice(Number(t.dataset.i), 1);
+            store.set(key, list);
+            renderSaved(c, key);
+          }
+        });
+      }
+      setupPage(costPage, 'tx_rep_cost', buildCosting);
+      setupPage(gsmPage, 'tx_rep_gsm', buildGsm);
+
+      const sh = store.get('tx_costhdr', {});
+      Object.keys(sh).forEach(k => { const i = $('rc-' + k); if (i && sh[k]) i.value = sh[k]; });
+      if (!$('rc-qty').value) $('rc-qty').value = $('quantity').value;
+      $('rc-date').value = todayStr();
+      $('rg-date').value = todayStr();
+    });
+    </script>
+
+    <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    </script>
+
+    <script>
+    (function () {
+      const title = document.querySelector('#main-container .app-title');
+      if (!title) return;
+      const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (standalone) return;
+
+      let deferred = null;
+
+      const row = document.createElement('div');
+      row.className = 'title-row';
+      title.parentNode.insertBefore(row, title);
+      row.appendChild(title);
+
+      const btn = document.createElement('button');
+      btn.className = 'tool-btn primary install-chip';
+      btn.id = 'install-btn';
+      btn.textContent = '⬇ Download App';
+      row.appendChild(btn);
+
+      const modal = document.createElement('div');
+      modal.className = 'install-modal';
+      modal.innerHTML =
+        '<div class="install-card" role="dialog" aria-modal="true">' +
+          '<h3>অ্যাপ ডাউনলোড / ইনস্টল করুন</h3>' +
+          '<p class="lead">হোম স্ক্রিনে আইকন বসিয়ে অ্যাপের মতো খুলুন। ইন্টারনেট ছাড়াও কাজ করবে।</p>' +
+          '<div class="os">Android (Chrome)</div>' +
+          '<ol><li>উপরের ডান কোণে মেনু (⋮) চাপুন</li><li>“Install app” বা “Add to Home screen” বেছে নিন</li><li>“Install” চাপুন</li></ol>' +
+          '<div class="os">iPhone / iPad (Safari)</div>' +
+          '<ol><li>নিচের Share (↑) বোতাম চাপুন</li><li>“Add to Home Screen” বেছে নিন</li><li>“Add” চাপুন</li></ol>' +
+          '<div class="os">Computer (Chrome / Edge)</div>' +
+          '<ol><li>ঠিকানার ডানে ইনস্টল আইকন (⊕) চাপুন</li><li>“Install” চাপুন</li></ol>' +
+          '<button class="close">বুঝেছি</button>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      const open = () => modal.classList.add('open');
+      const close = () => modal.classList.remove('open');
+      modal.addEventListener('click', e => { if (e.target === modal || e.target.classList.contains('close')) close(); });
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferred = e;
+        btn.textContent = '⬇ Install App';
+      });
+      window.addEventListener('appinstalled', function () {
+        deferred = null;
+        btn.style.display = 'none';
+        if (typeof close === 'function') close();
+      });
+
+      btn.addEventListener('click', async function () {
+        if (deferred) {
+          deferred.prompt();
+          await deferred.userChoice;
+          deferred = null;
+          btn.textContent = '⬇ Download App';
+          return;
+        }
+        open();
+      });
+    })();
+    </script>
+</body>
+</html>
